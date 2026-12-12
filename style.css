@@ -148,14 +148,17 @@ h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 0.98; font-weight: 700;
 .card b { font-size: 1.15rem; }
 .card p { font-size: 0.85rem; color: #b9c1d6; line-height: 1.45; }
 
-.repos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.repos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
 .repo {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); transition: background .3s, padding .3s;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(4, 5, 10, 0.45); backdrop-filter: blur(8px);
+  transition: border-color .3s, transform .3s, background .3s;
 }
-.repo:hover { background: rgba(110, 242, 255, 0.08); padding-left: 1.4rem; }
-.repo b { font-weight: 500; font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.repo span { font-family: var(--mono); font-size: 0.65rem; color: var(--cyan); white-space: nowrap; }
+.repo:hover { border-color: var(--cyan); background: rgba(110, 242, 255, 0.07); transform: translateY(-3px); }
+.repo b { display: block; font-weight: 500; font-size: 1rem; margin-bottom: 0.35rem; }
+.repo p { font-size: 0.8rem; color: var(--dim); line-height: 1.45; }
+.repo span { font-family: var(--mono); font-size: 0.62rem; color: var(--cyan); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 0.2rem; }
 
 /* contact */
 .contact { align-items: flex-end; padding-bottom: 4rem; }
@@ -179,6 +182,7 @@ h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 0.98; font-weight: 700;
 
 @media (max-width: 800px) {
   .nav nav, .progress { display: none; }
+  .nav { mix-blend-mode: normal; background: linear-gradient(var(--bg) 40%, transparent); padding-bottom: 2rem; }
   .sec, .sec.right { justify-content: flex-start; }
   .content { background: rgba(4, 5, 10, 0.55); backdrop-filter: blur(4px); padding: 1rem; border-radius: 12px; }
   .hero .content { background: none; backdrop-filter: none; padding: 0; }

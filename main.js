@@ -538,24 +538,18 @@ const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hou
 setInterval(() => { clockEl.textContent = fmt.format(new Date()); }, 1000);
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// live GitHub repos
-(async () => {
-  const box = document.getElementById('repos');
-  const fallback = [
-    ['House_replier', 'Jupyter'], ['CPVTON_Resleeve', 'Python'], ['translucent-folder', 'JavaScript'],
-    ['Breakthru', 'AI · games'], ['GameSim', 'MARL'], ['cv_emotion_recognition', 'Python'],
+// selected repos (curated)
+{
+  const picks = [
+    ['House_replier', 'Automation that landed me an apartment in Rotterdam\'s brutal rental market', 'Python'],
+    ['CPVTON_Resleeve', 'Virtual try-on: garment warping and person-image synthesis', 'CV'],
+    ['Solidity_developer', 'LLM assistants that write and security-audit Solidity', 'LLM · Web3'],
+    ['GameSim', 'Multi-agent reinforcement learning for game-theoretic play', 'MARL'],
   ];
-  let items = fallback;
-  try {
-    const r = await fetch('https://api.github.com/users/Lucab95/repos?sort=pushed&per_page=100');
-    if (r.ok) {
-      const data = (await r.json()).filter(x => !x.fork && x.name !== 'Lucab95').slice(0, 6);
-      if (data.length) items = data.map(x => [x.name, x.language || 'repo']);
-    }
-  } catch { /* offline: keep fallback */ }
-  box.innerHTML = items.map(([n, l]) =>
-    `<a class="repo" href="https://github.com/Lucab95/${n}" target="_blank" rel="noopener"><b>${n}</b><span>${l}</span></a>`).join('');
-})();
+  document.getElementById('repos').innerHTML = picks.map(([n, d, t]) =>
+    `<a class="repo" href="https://github.com/Lucab95/${n}" target="_blank" rel="noopener">
+       <div><b>${n.replace(/_/g, ' ')}</b><p>${d}</p></div><span>${t} ↗</span></a>`).join('');
+}
 
 /* ---------------------------------------------------------------- boot */
 document.body.classList.add('loading');
