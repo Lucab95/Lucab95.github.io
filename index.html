@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luca Brugaletta — Machine Learning Engineer</title>
+<meta name="description" content="Luca Brugaletta — Machine Learning Engineer in Rotterdam. Satellite-based detection, computer vision and generative AI pipelines." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<!-- preloader -->
+<div id="loader">
+  <div class="loader-inner">
+    <span class="mono">INITIALISING ORBIT</span>
+    <span id="loader-count">000</span>
+  </div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<canvas id="gl"></canvas>
+<div class="grain"></div>
+<div class="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+<header class="nav">
+  <a href="#s0" class="logo">LB<sup>©</sup></a>
+  <nav>
+    <a href="#s1">Work</a>
+    <a href="#s3">Fuelmap</a>
+    <a href="#s4">Wins</a>
+    <a href="#s5">Contact</a>
+  </nav>
+  <div class="mono clock">RTM <span id="clock">--:--:--</span></div>
+</header>
+
+<aside class="progress mono">
+  <a href="#s0" data-i="0">00</a><a href="#s1" data-i="1">01</a><a href="#s2" data-i="2">02</a>
+  <a href="#s3" data-i="3">03</a><a href="#s4" data-i="4">04</a><a href="#s5" data-i="5">05</a>
+  <div class="progress-line"><i></i></div>
+</aside>
+
+<main>
+  <!-- 00 HERO -->
+  <section id="s0" class="sec hero left">
+    <div class="content">
+      <p class="mono kicker reveal">// Machine Learning Engineer · Rotterdam, NL</p>
+      <h1 class="title">
+        <span class="line"><span class="split">LUCA</span></span>
+        <span class="line"><span class="split outline">BRUGALETTA</span></span>
+      </h1>
+      <p class="lead reveal" style="--d:.2s">I teach machines to read the planet: satellite-based detection of cyclones &amp; methane, production computer vision and generative-AI pipelines, end-to-end.</p>
+      <div class="chips reveal" style="--d:.35s">
+        <span>MSc AI · Maastricht</span><span>BSc CS · Bologna</span><span>2× hackathon 1st prize</span>
+      </div>
+    </div>
+    <div class="scroll-hint mono"><span>SCROLL</span><i></i></div>
+    <div class="marquee mono"><div class="track">
+      PyTorch ✦ Lightning ✦ Sentinel-2 ✦ Faster R-CNN ✦ Stable Diffusion ✦ LightGBM ✦ MLflow ✦ FastAPI ✦ Django ✦ PostgreSQL ✦ Docker ✦ Kubernetes ✦ Vertex AI ✦ Azure ✦ Flutter ✦&nbsp;
+      PyTorch ✦ Lightning ✦ Sentinel-2 ✦ Faster R-CNN ✦ Stable Diffusion ✦ LightGBM ✦ MLflow ✦ FastAPI ✦ Django ✦ PostgreSQL ✦ Docker ✦ Kubernetes ✦ Vertex AI ✦ Azure ✦ Flutter ✦&nbsp;
+    </div></div>
+  </section>
+
+  <!-- 01 S[&]T -->
+  <section id="s1" class="sec right">
+    <div class="content">
+      <p class="mono kicker reveal">01 — S[&amp;]T · Delft · 2024 → now</p>
+      <h2 class="scramble">Watching storms from orbit.</h2>
+      <p class="lead reveal" style="--d:.15s">Scientific Software Engineer building deep-learning pipelines that detect, localise and estimate the intensity of cyclones from geostationary imagery, and spot methane plumes in Sentinel-2.</p>
+      <div class="stats reveal" style="--d:.25s">
+        <div><b data-count="425" data-suffix="k">0</b><span>observations</span></div>
+        <div><b data-count="5000">0</b><span>storms tracked</span></div>
+        <div><b data-count="0.67" data-dec="2">0</b><span>Dvorak CI RMSE</span></div>
+      </div>
+      <ul class="list reveal" style="--d:.35s">
+        <li><em>FDD</em> Faster R-CNN with custom intensity heads, MLflow evaluation, storm-track viz</li>
+        <li><em>BrightSkies</em> methane plume detection with synthetic plumes on real S2 tiles</li>
+        <li><em>BrightSky</em> 2D/3D co-registration and a Docker platform (Django, FastAPI, Potree, Grafana)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 RESLEEVE -->
+  <section id="s2" class="sec left">
+    <div class="content">
+      <p class="mono kicker reveal">02 — Resleeve AI · Eindhoven · 2022 → 2024</p>
+      <h2 class="scramble">Dressing pixels.</h2>
+      <p class="lead reveal" style="--d:.15s">Computer Vision Engineer on generative virtual try-on: garment segmentation, labelling and image generation, with Stable Diffusion fine-tuned for new garments and styles.</p>
+      <div class="tags reveal" style="--d:.25s">
+        <span>DensePose</span><span>Graphonomy</span><span>OpenPose</span><span>U-2-Net</span><span>HR-VTON</span><span>Stable Diffusion</span>
+      </div>
+      <p class="small reveal" style="--d:.35s">Shipped as production APIs (FastAPI · Docker · Kubernetes · CI/CD) on Azure and Vertex AI, serving live traffic.</p>
+    </div>
+  </section>
+
+  <!-- 03 FUELMAP -->
+  <section id="s3" class="sec right">
+    <div class="content">
+      <p class="mono kicker reveal">03 — Fuelmap.nl · founder · 2025 → now</p>
+      <h2 class="scramble">Forecasting fuel prices for a whole country.</h2>
+      <p class="lead reveal" style="--d:.15s">A side project that became a product: a Flutter app on iOS &amp; Android with a FastAPI/PostgreSQL backend and daily LightGBM price models.</p>
+      <div class="stats reveal" style="--d:.25s">
+        <div><b data-count="12.5" data-dec="1" data-suffix="k">0</b><span>predictions / day</span></div>
+        <div><b data-count="4000">0</b><span>Dutch stations</span></div>
+        <div><b data-count="2.1" data-dec="1" data-suffix="¢">0</b><span>weighted error / L</span></div>
+      </div>
+      <a class="btn magnetic reveal" style="--d:.35s" href="https://fuelmap.nl" target="_blank" rel="noopener">Visit fuelmap.nl <span>↗</span></a>
+    </div>
+  </section>
+
+  <!-- 04 WINS + REPOS -->
+  <section id="s4" class="sec left">
+    <div class="content wide">
+      <p class="mono kicker reveal">04 — Hackathons, research &amp; code</p>
+      <h2 class="scramble">Shipped under pressure.</h2>
+      <div class="cards reveal" style="--d:.15s">
+        <a class="card tilt" href="https://punkpredictor.xyz" target="_blank" rel="noopener">
+          <span class="mono">🥇 zkML Gizathon · 2024</span>
+          <b>Best AI Action</b>
+          <p>ZK-verifiable model pricing CryptoPunks, 87% (1−MAPE).</p>
+        </a>
+        <div class="card tilt">
+          <span class="mono">🥇 ETHGlobal Brussels · 2024</span>
+          <b>Best Blind AI App</b>
+          <p>Private melanoma consultation, blind inference on Nillion.</p>
+        </div>
+        <div class="card tilt">
+          <span class="mono">📄 Publication · 2025</span>
+          <b>Lamb-wave thickness</b>
+          <p>Post-corrosion repair measurements, an aviation MRO case study.</p>
+        </div>
+      </div>
+      <p class="mono kicker reveal" style="--d:.25s; margin-top:2rem">// live from github.com/Lucab95</p>
+      <div id="repos" class="repos reveal" style="--d:.3s"></div>
+    </div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section id="s5" class="sec contact">
+    <div class="content center">
+      <p class="mono kicker reveal">05 — Let's build something</p>
+      <div class="links reveal" style="--d:.15s">
+        <a class="magnetic" href="https://github.com/Lucab95" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="magnetic" href="https://www.linkedin.com/in/luca-brugaletta-467747143/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="magnetic" href="https://x.com/Luca_brglt" target="_blank" rel="noopener">X ↗</a>
+      </div>
+      <p class="mono small foot">© <span id="year"></span> Luca Brugaletta · Built with three.js · click anywhere for a shockwave</p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
