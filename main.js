@@ -4,6 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { marked } from 'marked';
 
 const isMobile = matchMedia('(max-width: 800px)').matches;
 const N = isMobile ? 16000 : 36000;
@@ -352,7 +353,7 @@ addEventListener('pointermove', e => {
   hasMouse = true;
 });
 addEventListener('pointerdown', e => {
-  if (e.target.closest('a')) return;
+  if (e.target.closest('a, button, #readme')) return;
   mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(mouse, camera);
   if (ray.ray.intersectPlane(plane, hit)) {
@@ -510,7 +511,7 @@ addEventListener('pointermove', e => { cx = e.clientX; cy = e.clientY; });
   ringEl.style.transform = `translate(${rx}px,${ry}px)`;
   requestAnimationFrame(cursorLoop);
 })();
-document.addEventListener('pointerover', e => cur.classList.toggle('hover', !!e.target.closest('a, .card')));
+document.addEventListener('pointerover', e => cur.classList.toggle('hover', !!e.target.closest('a, button, .card')));
 
 // magnetic buttons
 document.querySelectorAll('.magnetic').forEach(el => {
@@ -538,17 +539,48 @@ const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hou
 setInterval(() => { clockEl.textContent = fmt.format(new Date()); }, 1000);
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// selected repos (curated)
+// selected repos (curated) + README panel
 {
   const picks = [
-    ['House_replier', 'Automation that landed me an apartment in Rotterdam\'s brutal rental market', 'Python'],
-    ['CPVTON_Resleeve', 'Virtual try-on: garment warping and person-image synthesis', 'CV'],
-    ['Solidity_developer', 'LLM assistants that write and security-audit Solidity', 'LLM · Web3'],
-    ['GameSim', 'Multi-agent reinforcement learning for game-theoretic play', 'MARL'],
+    ['House_replier', 'AI agent that screens Dutch rental listings and replies to landlords in seconds', 'LLM · Selenium'],
+    ['CPVTON_Resleeve', 'Virtual try-on for in-the-wild photos: pose, parsing, warping, synthesis', 'CV · PyTorch'],
+    ['Solidity_developer', 'Two AI agents: one writes Solidity, the other audits it. Then deploy from your wallet.', 'LLM · Web3'],
+    ['GameSim', 'Multi-agent RL (WoLF, Nash-Q, SARSA) in repeated games', 'MARL'],
   ];
   document.getElementById('repos').innerHTML = picks.map(([n, d, t]) =>
-    `<a class="repo" href="https://github.com/Lucab95/${n}" target="_blank" rel="noopener">
-       <div><b>${n.replace(/_/g, ' ')}</b><p>${d}</p></div><span>${t} ↗</span></a>`).join('');
+    `<button class="repo" data-repo="${n}">
+       <div><b>${n.replace(/_/g, ' ')}</b><p>${d}</p></div><span>${t}<i>README →</i></span></button>`).join('');
+
+  const box = document.getElementById('readme');
+  const body = box.querySelector('.readme-body');
+  const gh = box.querySelector('.readme-gh');
+  const cache = {};
+  const open = async name => {
+    gh.href = `https://github.com/Lucab95/${name}`;
+    body.innerHTML = '<p class="mono">loading…</p>';
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    try {
+      cache[name] ??= marked.parse(await (await fetch(`projects/${name}.md`)).text());
+      body.innerHTML = cache[name];
+      body.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    } catch {
+      body.innerHTML = `<p>Couldn't load the README. <a href="${gh.href}" target="_blank" rel="noopener">Read it on GitHub ↗</a></p>`;
+    }
+    body.scrollTop = 0;
+  };
+  const close = () => {
+    box.classList.remove('open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+  document.getElementById('repos').addEventListener('click', e => {
+    const b = e.target.closest('[data-repo]');
+    if (b) open(b.dataset.repo);
+  });
+  box.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 }
 
 /* ---------------------------------------------------------------- boot */

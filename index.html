@@ -12,7 +12,8 @@
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "marked": "https://cdn.jsdelivr.net/npm/marked@15.0.7/lib/marked.esm.js"
 } }
 </script>
 </head>
@@ -137,7 +138,7 @@
           <p>Post-corrosion repair measurements, an aviation MRO case study.</p>
         </div>
       </div>
-      <p class="mono kicker reveal" style="--d:.25s; margin-top:2rem">// selected repos</p>
+      <p class="mono kicker reveal" style="--d:.25s; margin-top:2rem">// selected repos · click to read</p>
       <div id="repos" class="repos reveal" style="--d:.3s"></div>
     </div>
   </section>
@@ -155,6 +156,20 @@
     </div>
   </section>
 </main>
+
+<div id="readme" aria-hidden="true">
+  <div class="readme-backdrop" data-close></div>
+  <article class="readme-panel" role="dialog" aria-modal="true" aria-label="Project README">
+    <header class="readme-head">
+      <span class="mono">README.md</span>
+      <div>
+        <a class="readme-gh mono" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="readme-close mono" data-close aria-label="Close">ESC ✕</button>
+      </div>
+    </header>
+    <div class="readme-body md"></div>
+  </article>
+</div>
 
 <script type="module" src="main.js"></script>
 </body>
