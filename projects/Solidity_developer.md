@@ -4,6 +4,8 @@
 
 This was the team final project of the **Encode DeAI Bootcamp (Q1 2025)**. The repo also contains the weekly bootcamp exercises.
 
+![Developer Assistant, code editor and Security Auditor side by side](docs/app.jpg)
+
 ## What it does
 
 | Developer Assistant | Security Auditor |

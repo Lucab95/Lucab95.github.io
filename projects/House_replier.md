@@ -6,17 +6,7 @@ In the Dutch rental market, good apartments get dozens of replies within minutes
 
 ## How it works
 
-```
-Pararius search pages ──► scraper (requests + BeautifulSoup, JSON-LD parsing)
-                              │
-                              ▼
-                       SQLite: is this listing new?
-                              │ yes
-              ┌───────────────┼────────────────┐
-              ▼               ▼                ▼
-      Telegram alert    LLM screening     Selenium auto-reply
-      (instant push)    (fits my rules?)  (fills the agent's contact form)
-```
+![House Replier pipeline](docs/pipeline.jpg)
 
 1. **Scrape.** It polls a set of Pararius search URLs every ~25 seconds and parses listings from the page's structured data (JSON-LD).
 2. **Deduplicate.** It stores every listing in SQLite, so only genuinely new ones trigger anything.

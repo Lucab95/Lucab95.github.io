@@ -564,7 +564,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
     try {
       cache[name] ??= marked.parse(await (await fetch(`projects/${name}.md`)).text());
       body.innerHTML = cache[name];
-      body.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      const rel = u => u && !/^(https?:|#|mailto:|data:)/.test(u);
+      body.querySelectorAll('img').forEach(im => {
+        const src = im.getAttribute('src');
+        if (rel(src)) im.src = `projects/${name}/${src}`;
+        im.loading = 'lazy';
+      });
+      body.querySelectorAll('a').forEach(a => {
+        const href = a.getAttribute('href');
+        if (rel(href)) a.href = `projects/${name}/${href}`;
+        a.target = '_blank'; a.rel = 'noopener';
+      });
     } catch {
       body.innerHTML = `<p>Couldn't load the README. <a href="${gh.href}" target="_blank" rel="noopener">Read it on GitHub ↗</a></p>`;
     }
